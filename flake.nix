@@ -48,6 +48,11 @@
       flake = false;
     };
 
+    remotion-skills = {
+      url = "github:remotion-dev/skills";
+      flake = false;
+    };
+
     orca-skills = {
       url = "github:stablyai/orca";
       flake = false;

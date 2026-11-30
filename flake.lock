@@ -899,6 +899,22 @@
         "type": "github"
       }
     },
+    "remotion-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795540757,
+        "narHash": "sha256-QpznEBOevCQ0ecn4Tw/X2OEpJgKESbV90StTlQtwSkg=",
+        "owner": "remotion-dev",
+        "repo": "skills",
+        "rev": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "remotion-dev",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
@@ -923,6 +939,7 @@
         "nixpkgs-wivrn": "nixpkgs-wivrn",
         "nixvim": "nixvim",
         "orca-skills": "orca-skills",
+        "remotion-skills": "remotion-skills",
         "sops-nix": "sops-nix",
         "vercel-skills": "vercel-skills",
         "yomiyasu": "yomiyasu",

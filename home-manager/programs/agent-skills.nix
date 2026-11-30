@@ -20,6 +20,10 @@
         input = "vercel-skills";
         subdir = "skills";
       };
+      remotion = {
+        input = "remotion-skills";
+        subdir = "skills";
+      };
       orca = {
         input = "orca-skills";
         subdir = "skills";
@@ -53,6 +57,22 @@
 
       # vercel
       "find-skills"
+
+      # remotion
+      "remotion-best-practices"
+      "remotion-captions"
+      "remotion-create"
+      "remotion-docs"
+      "remotion-elements"
+      "remotion-interactivity"
+      "remotion-license"
+      "remotion-maps"
+      "remotion-markup"
+      "remotion-multimedia"
+      "remotion-render"
+      "remotion-saas"
+      "remotion-studio"
+      "remotion-upgrade"
 
       # orca
       "orca-cli"

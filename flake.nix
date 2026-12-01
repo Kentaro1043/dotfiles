@@ -37,44 +37,34 @@
     # llm-agents
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # herdr
-    herdr.url = "github:herdrdev/herdr/v0.9.5";
-
+    # agent-skills
     agent-skills.url = "github:Kyure-A/agent-skills-nix";
     agent-skills.inputs.nixpkgs.follows = "nixpkgs";
-
+    # skills
     vercel-skills = {
       url = "github:vercel-labs/skills";
       flake = false;
     };
-
     remotion-skills = {
       url = "github:remotion-dev/skills";
       flake = false;
     };
-
     orca-skills = {
       url = "github:stablyai/orca";
       flake = false;
     };
-
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;
     };
-
-    # Codex skills
     codex-skills = {
       url = "github:openai/skills";
       flake = false;
     };
-
     yomiyasu = {
       url = "github:nanaism/yomiyasu/v3.1.0";
       flake = false;
     };
-
-    # mdx-cli
     mdx-cli = {
       url = "github:aida0710/mdx-cli/v2.4.0";
       flake = false;
@@ -83,16 +73,9 @@
     # cua
     cua.url = "github:trycua/cua";
 
-    # hermes-agent
-    hermes-agent.url = "github:NousResearch/hermes-agent/v0.23.1";
-
     # mise
     mise.url = "github:jdx/mise";
     mise.inputs.nixpkgs.follows = "nixpkgs-unstable";
-
-    # zen-browser
-    zen-browser.url = "github:youwen5/zen-browser-flake";
-    zen-browser.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   nixConfig = {
@@ -117,7 +100,6 @@
     nixvim,
     nix-vscode-extensions,
     llm-agents,
-    zen-browser,
     ...
   } @ inputs: let
     inherit (self) outputs;

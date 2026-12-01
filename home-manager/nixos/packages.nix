@@ -41,7 +41,6 @@ in
       brave
       spotify
       thunderbird
-      llmAgentPackages.chatgpt
 
       # Development
       ghostty
@@ -56,16 +55,18 @@ in
       woeusb-ng
       warp-terminal
       godot
-      hermes-desktop
       vscodium
       github-desktop
 
       # LLM Agent
+      llmAgentPackages.chatgpt
       llmAgentPackages.herdr-app
       llmAgentPackages.herdr-core
       llmAgentPackages.opencode2-desktop
       llmAgentPackages.orca
       llmAgentPackages.t3code-desktop
+      llmAgentPackages.hermes-desktop
+      llmAgentPackages.paseo-desktop
 
       # Game
       flybywire-installer

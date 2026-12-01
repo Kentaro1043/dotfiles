@@ -1,7 +1,7 @@
 {
-  inputs,
   pkgs,
   lib,
+  llmAgentPackages,
   ...
 }: {
   home.packages = with pkgs;
@@ -85,7 +85,7 @@
       #############
       # AI Agents #
       #############
-      inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+      llmAgentPackages.herdr
 
       ########
       # nvim #

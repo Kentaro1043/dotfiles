@@ -73,6 +73,7 @@ in
       littlenavmap
       protontricks
       sidequest
+      prismlauncher
 
       # Music
       mixxx

@@ -76,9 +76,21 @@ lib.mkIf pkgs.stdenv.isLinux {
   };
 
   programs = {
-    waybar.enable = true;
+    waybar = {
+      enable = true;
+      style = ''
+        @import url("${pkgs.waybar}/etc/xdg/waybar/style.css");
+
+        * {
+          font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK JP", sans-serif;
+        }
+      '';
+    };
     rofi.enable = true;
-    kitty.enable = true;
+    kitty = {
+      enable = true;
+      font.name = "JetBrainsMono Nerd Font Mono";
+    };
   };
 
   services.mako = {

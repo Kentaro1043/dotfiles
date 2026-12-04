@@ -66,6 +66,7 @@ lib.mkIf pkgs.stdenv.isLinux {
 
       exec-once = [
         "fcitx5 -r -d"
+        "mako"
         "waybar"
         "blueman-applet"
         "hyprctl dispatch focusmonitor 'desc:BNQ BenQ EL2870U 31L01911SL0'"
@@ -77,6 +78,11 @@ lib.mkIf pkgs.stdenv.isLinux {
     waybar.enable = true;
     rofi.enable = true;
     kitty.enable = true;
+  };
+
+  services.mako = {
+    enable = true;
+    settings.default-timeout = 5000;
   };
 
   home.packages = [pkgs.thunar];

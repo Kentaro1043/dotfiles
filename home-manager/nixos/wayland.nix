@@ -24,6 +24,7 @@ lib.mkIf pkgs.stdenv.isLinux {
       bind =
         [
           "$mod, Q, exec, kitty"
+          "$mod, H, exec, herdr-app"
           "$mod, C, killactive"
           "$mod, M, exit"
           "$mod, E, exec, thunar"

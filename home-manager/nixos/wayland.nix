@@ -21,18 +21,39 @@ lib.mkIf pkgs.stdenv.isLinux {
 
       bind =
         [
-          "$mod, Return, exec, kitty"
-          "$mod, D, exec, rofi -show drun"
-          "$mod, Q, killactive"
+          "$mod, Q, exec, kitty"
+          "$mod, C, killactive"
           "$mod, M, exit"
+          "$mod, E, exec, thunar"
+          "$mod, V, togglefloating"
+          "$mod, R, exec, rofi -show drun"
+          "$mod, P, pseudo"
+          "$mod, J, togglesplit"
+          "$mod, left, movefocus, l"
+          "$mod, right, movefocus, r"
+          "$mod, up, movefocus, u"
+          "$mod, down, movefocus, d"
+          "$mod, S, togglespecialworkspace, magic"
+          "$mod SHIFT, S, movetoworkspace, special:magic"
+          "$mod, mouse_down, workspace, e+1"
+          "$mod, mouse_up, workspace, e-1"
         ]
         ++ (builtins.concatLists (builtins.genList (i: let
             workspace = toString (i + 1);
+            key =
+              if i == 9
+              then "0"
+              else workspace;
           in [
-            "$mod, ${workspace}, workspace, ${workspace}"
-            "$mod SHIFT, ${workspace}, movetoworkspace, ${workspace}"
+            "$mod, ${key}, workspace, ${workspace}"
+            "$mod SHIFT, ${key}, movetoworkspace, ${workspace}"
           ])
-          9));
+          10));
+
+      bindm = [
+        "$mod, mouse:272, movewindow"
+        "$mod, mouse:273, resizewindow"
+      ];
 
       bindel = [
         ", XF86AudioRaiseVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
@@ -57,4 +78,6 @@ lib.mkIf pkgs.stdenv.isLinux {
     rofi.enable = true;
     kitty.enable = true;
   };
+
+  home.packages = [pkgs.thunar];
 }

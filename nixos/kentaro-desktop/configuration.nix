@@ -256,6 +256,7 @@ in {
     git
     home-manager
     openvpn
+    pavucontrol
     bluez
     bubblewrap
     qemu # Needed by Codex

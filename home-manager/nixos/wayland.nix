@@ -15,6 +15,7 @@ lib.mkIf pkgs.stdenv.isLinux {
       "$mod" = "SUPER";
       input.kb_layout = "jp";
       dwindle.preserve_split = true;
+      xwayland.force_zero_scaling = true;
       workspace = [
         "1, monitor:desc:BNQ BenQ EL2870U 31L01911SL0, default:true"
         "2, monitor:desc:LG Electronics 27EN43 SerialNumber, default:true"

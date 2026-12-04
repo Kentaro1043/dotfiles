@@ -260,10 +260,6 @@ in {
     bubblewrap
     qemu # Needed by Codex
     wireguard-tools
-    kdePackages.bluez-qt
-    kdePackages.bluedevil
-    kdePackages.alligator
-    kdePackages.krdc
     openrazer-daemon
     polychromatic
     wireshark

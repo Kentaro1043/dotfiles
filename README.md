@@ -77,11 +77,6 @@ home-managerの設定更新
 home-manager switch --flake .#$USER@$(hostname | sed 's/\.local$//')
 ```
 
-#### Plasmaのアプリケーションメニューを更新
-
-LinuxではHome Managerのactivation時に、Plasmaへ現在の検索パスを反映し、
-Plasma 6のアプリケーションメニューのキャッシュを自動で再構築する。
-
 ### Darwin
 
 nix-darwinの設定更新

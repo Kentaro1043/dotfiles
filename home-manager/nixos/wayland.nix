@@ -14,6 +14,10 @@ lib.mkIf pkgs.stdenv.isLinux {
     settings = {
       "$mod" = "SUPER";
       input.kb_layout = "jp";
+      workspace = [
+        "1, monitor:desc:BNQ BenQ EL2870U 31L01911SL0, default:true"
+        "2, monitor:desc:LG Electronics 27EN43 SerialNumber, default:true"
+      ];
 
       bind =
         [
@@ -32,6 +36,7 @@ lib.mkIf pkgs.stdenv.isLinux {
 
       exec-once = [
         "waybar"
+        "hyprctl dispatch focusmonitor 'desc:BNQ BenQ EL2870U 31L01911SL0'"
       ];
     };
   };

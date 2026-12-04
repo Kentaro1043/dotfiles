@@ -206,6 +206,7 @@ in {
   # Fonts
   fonts = {
     packages = with pkgs; [
+      font-awesome
       noto-fonts
       noto-fonts-cjk-sans-static
       noto-fonts-cjk-serif-static

@@ -82,7 +82,7 @@ lib.mkIf pkgs.stdenv.isLinux {
         @import url("${pkgs.waybar}/etc/xdg/waybar/style.css");
 
         * {
-          font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK JP", sans-serif;
+          font-family: "Font Awesome 7 Free Solid", "JetBrainsMono Nerd Font", "Noto Sans CJK JP", sans-serif;
         }
       '';
     };

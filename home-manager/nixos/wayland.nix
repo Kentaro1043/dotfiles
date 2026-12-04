@@ -36,6 +36,7 @@ lib.mkIf pkgs.stdenv.isLinux {
 
       exec-once = [
         "waybar"
+        "blueman-applet"
         "hyprctl dispatch focusmonitor 'desc:BNQ BenQ EL2870U 31L01911SL0'"
       ];
     };

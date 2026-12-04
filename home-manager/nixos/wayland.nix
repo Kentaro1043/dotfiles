@@ -66,6 +66,7 @@ lib.mkIf pkgs.stdenv.isLinux {
       ];
 
       exec-once = [
+        ''${lib.getExe pkgs.mpvpaper} -o "no-audio loop" "*" /home/kentaro/Pictures/wallpaper.mp4''
         "fcitx5 -r -d"
         "mako"
         "waybar"

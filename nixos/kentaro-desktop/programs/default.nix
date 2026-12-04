@@ -4,7 +4,7 @@
       enable = true;
       openFirewall = true;
     };
-    hyprland.enable = false;
+    hyprland.enable = true;
     nix-ld.enable = true;
     steam = {
       enable = true;

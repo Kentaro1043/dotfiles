@@ -161,6 +161,7 @@ in {
       "tigervnc"
       "herdr-app"
       "netnewswire"
+      "paseo"
     ];
   };
 }

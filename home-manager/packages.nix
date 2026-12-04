@@ -155,6 +155,11 @@
         pythonPackages.reportlab
       ]))
 
+      ########
+      # Java #
+      ########
+      sbt
+
       #########
       # Godot #
       #########

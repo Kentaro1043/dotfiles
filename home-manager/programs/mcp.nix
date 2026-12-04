@@ -13,7 +13,7 @@
         export LITELLM_API_KEY
         export NODE_EXTRA_CA_CERTS=${../../certs/homelab-root-ca.crt}
         # shellcheck disable=SC2016
-        exec npx --yes mcp-remote@0.1.38 ${lib.escapeShellArg url} \
+        exec npx --yes mcp-remote@0.17.4 ${lib.escapeShellArg url} \
           --allow-http --header 'Authorization:Bearer ''${LITELLM_API_KEY}'
       '';
     }) {

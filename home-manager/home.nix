@@ -31,14 +31,12 @@
           "zsh-abbr" # CC BY-NC-SA 4.0 + HIPPOCRATIC LICENSE 3.0
           "stegsolve" # Cronos License
           "burpsuite" # unfree
-          "discord" # unfree
-          "intellij-idea" # unfree
           "spotify" # unfree
-          "claude-code" # unfree
-          "vscode-extension-anthropic-claude-code" # unfree
+          "discord" # unfree
           "slack" # unfree
+          "intellij-idea" # unfree
           "pycharm" # unfree
-          "warp-terminal" # unfree
+          "warp-terminal" # unfree, waiting to change license
           "libsciter" # unfree, needed by rustdesk
         ];
     };

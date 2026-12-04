@@ -8,8 +8,6 @@
   };
 
   imports = [
-    ./ollama.nix
-    ./open-webui.nix
     ./udev.nix
   ];
 
@@ -19,7 +17,6 @@
     tailscale.enable = true;
     wivrn = {
       enable = true;
-      package = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/wi/wivrn/package.nix" {};
       openFirewall = true;
       highPriority = true;
       steam.importOXRRuntimes = true;

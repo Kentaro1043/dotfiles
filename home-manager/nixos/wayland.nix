@@ -20,12 +20,11 @@ lib.mkIf pkgs.stdenv.isLinux {
         "1, monitor:desc:BNQ BenQ EL2870U 31L01911SL0, default:true"
         "2, monitor:desc:LG Electronics 27EN43 SerialNumber, default:true"
       ];
-      windowrule = ["maximize on, match:class ^(herdr-app)$"];
 
       bind =
         [
           "$mod, Q, exec, kitty"
-          "$mod, H, exec, herdr-app"
+          "$mod, H, exec, [maximize on] herdr-app"
           "$mod, C, killactive"
           "$mod, M, exit"
           "$mod, E, exec, thunar"

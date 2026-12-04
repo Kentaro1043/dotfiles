@@ -21,6 +21,4 @@
       users = ["kentaro"];
     };
   };
-
-  services.blueman.enable = true;
 }

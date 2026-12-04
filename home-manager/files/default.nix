@@ -22,13 +22,6 @@
     ".config/gnuradio/config.conf".source = ./gnuradio/config.conf;
 
     # Ghostty
-    # only for macOS
     ".config/ghostty/config".source = ./ghostty/config;
-
-    # Continue VSCode Extention
-    ".continue/config.yaml".source = ./continue/config.yaml;
-
-    # Qwen Code
-    ".qwen/settings.json".source = ./qwen/qwen-settings.json;
   };
 }

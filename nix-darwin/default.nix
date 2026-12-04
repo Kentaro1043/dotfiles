@@ -162,6 +162,7 @@ in {
       "herdr-app"
       "netnewswire"
       "paseo"
+      "zettlr"
     ];
   };
 }

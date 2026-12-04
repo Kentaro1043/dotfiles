@@ -14,6 +14,7 @@ lib.mkIf pkgs.stdenv.isLinux {
     settings = {
       "$mod" = "SUPER";
       input.kb_layout = "jp";
+      dwindle.preserve_split = true;
       workspace = [
         "1, monitor:desc:BNQ BenQ EL2870U 31L01911SL0, default:true"
         "2, monitor:desc:LG Electronics 27EN43 SerialNumber, default:true"
@@ -28,7 +29,7 @@ lib.mkIf pkgs.stdenv.isLinux {
           "$mod, V, togglefloating"
           "$mod, R, exec, rofi -show drun"
           "$mod, P, pseudo"
-          "$mod, J, togglesplit"
+          "$mod, J, layoutmsg, togglesplit"
           "$mod, left, movefocus, l"
           "$mod, right, movefocus, r"
           "$mod, up, movefocus, u"

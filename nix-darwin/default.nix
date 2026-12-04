@@ -163,6 +163,7 @@ in {
       "netnewswire"
       "paseo"
       "zettlr"
+      "intellij-idea"
     ];
   };
 }

@@ -19,7 +19,7 @@
     tailscale.enable = true;
     wivrn = {
       enable = true;
-      package = pkgs.callPackage "${inputs.nixpkgs-wivrn}/pkgs/by-name/wi/wivrn/package.nix" {};
+      package = pkgs.callPackage "${inputs.nixpkgs-unstable}/pkgs/by-name/wi/wivrn/package.nix" {};
       openFirewall = true;
       highPriority = true;
       steam.importOXRRuntimes = true;

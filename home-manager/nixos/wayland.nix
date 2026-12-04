@@ -90,6 +90,7 @@ lib.mkIf pkgs.stdenv.isLinux {
     kitty = {
       enable = true;
       font.name = "JetBrainsMono Nerd Font Mono";
+      themeFile = "Dracula";
     };
   };
 

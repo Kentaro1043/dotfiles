@@ -6,6 +6,10 @@
     };
     hyprland.enable = true;
     nix-ld.enable = true;
+    noctalia = {
+      enable = true;
+      recommendedServices.enable = true;
+    };
     steam = {
       enable = true;
       remotePlay.openFirewall = true;

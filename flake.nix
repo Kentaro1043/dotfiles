@@ -185,6 +185,7 @@
         system = "x86_64-linux";
         specialArgs = {inherit inputs outputs;};
         modules = [
+          inputs.noctalia.nixosModules.default
           ./nixos/kentaro-desktop/configuration.nix
         ];
       };

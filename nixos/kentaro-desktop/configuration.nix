@@ -152,6 +152,7 @@ in {
       fcitx5.waylandFrontend = true;
       fcitx5.addons = with pkgs; [
         fcitx5-mozc
+        (callPackage ../../pkgs/karukan.nix {})
       ];
     };
   };

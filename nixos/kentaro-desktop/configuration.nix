@@ -163,12 +163,6 @@ in {
     videoDrivers = ["amdgpu"];
   };
 
-  services.udev.extraRules = ''
-    SUBSYSTEM=="drm", KERNEL=="card[0-9]", KERNELS=="0000:03:00.0", SYMLINK+="dri/hyprland-amd"
-    SUBSYSTEM=="drm", KERNEL=="card[0-9]", KERNELS=="0000:00:02.0", SYMLINK+="dri/hyprland-intel"
-  '';
-  environment.sessionVariables.AQ_DRM_DEVICES = "/dev/dri/hyprland-amd:/dev/dri/hyprland-intel";
-
   services.displayManager.sddm.enable = true;
 
   # Keymap

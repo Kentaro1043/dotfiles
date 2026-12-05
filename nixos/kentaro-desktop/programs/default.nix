@@ -4,7 +4,7 @@
       enable = true;
       openFirewall = true;
     };
-    hyprland.enable = true;
+    niri.enable = true;
     nix-ld.enable = true;
     noctalia = {
       enable = true;

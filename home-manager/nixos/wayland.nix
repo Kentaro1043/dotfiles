@@ -4,86 +4,20 @@
   ...
 }:
 lib.mkIf pkgs.stdenv.isLinux {
-  wayland.windowManager.hyprland = {
+  xdg.configFile."niri/config.kdl".source = ./niri.kdl;
+
+  programs.kitty = {
     enable = true;
-    package = null;
-    portalPackage = null;
-    configType = "hyprlang";
-    systemd.enable = true;
-
-    settings = {
-      "$mod" = "SUPER";
-      input.kb_layout = "jp";
-      dwindle.preserve_split = true;
-      xwayland.force_zero_scaling = true;
-      workspace = [
-        "1, monitor:desc:BNQ BenQ EL2870U 31L01911SL0, default:true"
-        "2, monitor:desc:LG Electronics 27EN43 SerialNumber, default:true"
-      ];
-
-      bind =
-        [
-          "$mod, Q, exec, kitty"
-          "$mod, H, exec, [maximize on] herdr-app"
-          "$mod, C, killactive"
-          "$mod, M, exit"
-          "$mod, E, exec, thunar"
-          "$mod, V, togglefloating"
-          "$mod, R, exec, noctalia msg panel-toggle launcher"
-          "$mod, P, pseudo"
-          "$mod, J, layoutmsg, togglesplit"
-          "$mod, left, movefocus, l"
-          "$mod, right, movefocus, r"
-          "$mod, up, movefocus, u"
-          "$mod, down, movefocus, d"
-          "$mod, S, togglespecialworkspace, magic"
-          "$mod SHIFT, S, movetoworkspace, special:magic"
-          "$mod, mouse_down, workspace, e+1"
-          "$mod, mouse_up, workspace, e-1"
-        ]
-        ++ (builtins.concatLists (builtins.genList (i: let
-            workspace = toString (i + 1);
-            key =
-              if i == 9
-              then "0"
-              else workspace;
-          in [
-            "$mod, ${key}, workspace, ${workspace}"
-            "$mod SHIFT, ${key}, movetoworkspace, ${workspace}"
-          ])
-          10));
-
-      bindm = [
-        "$mod, mouse:272, movewindow"
-        "$mod, mouse:273, resizewindow"
-      ];
-
-      bindel = [
-        ", XF86AudioRaiseVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-        ", XF86AudioLowerVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-      ];
-      bindl = [
-        ", XF86AudioMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ", XF86AudioMicMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-      ];
-
-      exec-once = [
-        "fcitx5 -r -d"
-        "noctalia"
-        "hyprctl dispatch focusmonitor 'desc:BNQ BenQ EL2870U 31L01911SL0'"
-      ];
-    };
-  };
-
-  programs = {
-    kitty = {
-      enable = true;
-      font.name = "JetBrainsMono Nerd Font Mono";
-      themeFile = "Dracula";
-    };
+    font.name = "JetBrainsMono Nerd Font Mono";
+    themeFile = "Dracula";
   };
 
   programs.noctalia.enable = true;
 
-  home.packages = [pkgs.thunar];
+  home.packages = with pkgs; [
+    brightnessctl
+    playerctl
+    thunar
+    xwayland-satellite
+  ];
 }

@@ -11,32 +11,35 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "fcitx5-karukan";
-  version = "0.1.0-unstable-2026-06-11";
+  version = "0.1.0-unstable-2026-11-21";
 
   src = fetchFromGitHub {
     owner = "togatoga";
     repo = "karukan";
-    rev = "3a96300e1005a80f6acb98b3dba877ed2041f8ba";
-    hash = "sha256-KMC7YYFi0UbOkZM7Q/s1eYUXeV9R5JdQj9wtJj5bWBI=";
+    rev = "2f0a00a1802538b668e11b49760d4a97f717b637";
+    hash = "sha256-Qkubj92MZM7EfoWJKg0mCCrPDxNWkjz/YYsEa7Fs6JY=";
   };
-  cargoHash = "sha256-4j43EwFsNdJ1HqMwdEE8IKC0y/2gKh0+zNUP5ViIy9k=";
+  cargoHash = "sha256-ZsO9FZ2GotgsoB9Nb9mSqZzGCIkfc3tX5XUWv5rqzFg=";
 
   nativeBuildInputs = [cmake kdePackages.extra-cmake-modules pkg-config rustPlatform.bindgenHook];
   buildInputs = [fcitx5 kdePackages.extra-cmake-modules libxkbcommon openssl];
 
+  cmakeFlags = ["-DKARUKAN_NATIVE=OFF"];
+  KARUKAN_VERSION = "0.1.0+g2f0a00a";
+
   configurePhase = ''
-    pushd karukan-im/fcitx5-addon
+    pushd karukan-im/fcitx5/fcitx5-addon
     cmakeConfigurePhase
     popd
   '';
   buildPhase = ''
     runHook preBuild
-    cmake --build karukan-im/fcitx5-addon/build
+    cmake --build karukan-im/fcitx5/fcitx5-addon/build
     runHook postBuild
   '';
   installPhase = ''
     runHook preInstall
-    cmake --install karukan-im/fcitx5-addon/build
+    cmake --install karukan-im/fcitx5/fcitx5-addon/build
     runHook postInstall
   '';
   doCheck = false;

@@ -29,7 +29,7 @@ lib.mkIf pkgs.stdenv.isLinux {
           "$mod, M, exit"
           "$mod, E, exec, thunar"
           "$mod, V, togglefloating"
-          "$mod, R, exec, rofi -show drun"
+          "$mod, R, exec, noctalia msg panel-toggle launcher"
           "$mod, P, pseudo"
           "$mod, J, layoutmsg, togglesplit"
           "$mod, left, movefocus, l"
@@ -68,28 +68,14 @@ lib.mkIf pkgs.stdenv.isLinux {
       ];
 
       exec-once = [
-        ''${lib.getExe pkgs.mpvpaper} -o "no-audio loop" "*" /home/kentaro/Pictures/wallpaper.mp4''
         "fcitx5 -r -d"
-        "mako"
-        "waybar"
-        "blueman-applet"
+        "noctalia"
         "hyprctl dispatch focusmonitor 'desc:BNQ BenQ EL2870U 31L01911SL0'"
       ];
     };
   };
 
   programs = {
-    waybar = {
-      enable = true;
-      style = ''
-        @import url("${pkgs.waybar}/etc/xdg/waybar/style.css");
-
-        * {
-          font-family: "Noto Sans CJK JP", "Font Awesome 7 Free Solid", sans-serif;
-        }
-      '';
-    };
-    rofi.enable = true;
     kitty = {
       enable = true;
       font.name = "JetBrainsMono Nerd Font Mono";
@@ -97,10 +83,7 @@ lib.mkIf pkgs.stdenv.isLinux {
     };
   };
 
-  services.mako = {
-    enable = true;
-    settings.default-timeout = 5000;
-  };
+  programs.noctalia.enable = true;
 
   home.packages = [pkgs.thunar];
 }

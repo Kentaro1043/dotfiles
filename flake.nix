@@ -12,6 +12,9 @@
     # for dump1090-fa
     nixpkgs-fix-dump1090.url = "github:nixos/nixpkgs/9318efde7bb08b14d3e45f0ddc9fe4df8f936ad5";
 
+    # Noctalia
+    noctalia.url = "github:noctalia-dev/noctalia/v5.6.0";
+
     # Home manager
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -79,10 +82,12 @@
 
   nixConfig = {
     extra-substituters = [
+      "https://noctalia.cachix.org"
       "https://cache.numtide.com"
       "https://hermes-agent.cachix.org"
     ];
     extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "hermes-agent.cachix.org-1:jN3pjR50Mxi4SESKC/FIMNM6/LCosvPk2VUwzVvebzU="
     ];
@@ -127,6 +132,7 @@
         };
         modules = [
           inputs.agent-skills.homeManagerModules.default
+          inputs.noctalia.homeModules.default
           sops-nix.homeManagerModules.sops
           nixvim.homeModules.nixvim
           ./home-manager/home.nix

@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   home.file = {
     ".latexmkrc".source = ./.latexmkrc;
 
@@ -20,6 +24,11 @@
 
     # gnuradio
     ".config/gnuradio/config.conf".source = ./gnuradio/config.conf;
+
+    # Neovim
+    ".config/nvim".source =
+      config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/source/repos/github.com/Kentaro1043/dotfiles/home-manager/files/nvim";
 
     # Ghostty
     ".config/ghostty/config".source = ./ghostty/config;

@@ -6,7 +6,6 @@
     ./git.nix
     ./lazygit.nix
     ./mcp.nix
-    ./nixvim.nix
     ./opencode.nix
     ./rclone.nix
     ./ssh.nix

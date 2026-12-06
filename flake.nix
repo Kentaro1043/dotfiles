@@ -30,9 +30,6 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    # nixvim
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
-
     # nix-vscode-extensions
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 
@@ -101,7 +98,6 @@
     nix-darwin,
     determinate,
     sops-nix,
-    nixvim,
     nix-vscode-extensions,
     llm-agents,
     ...
@@ -134,7 +130,6 @@
           inputs.agent-skills.homeManagerModules.default
           inputs.noctalia.homeModules.default
           sops-nix.homeManagerModules.sops
-          nixvim.homeModules.nixvim
           ./home-manager/home.nix
         ];
       };
@@ -148,7 +143,6 @@
         modules = [
           inputs.agent-skills.homeManagerModules.default
           sops-nix.homeManagerModules.sops
-          nixvim.homeModules.nixvim
           ./home-manager/home.nix
         ];
       };
@@ -162,7 +156,6 @@
         modules = [
           inputs.agent-skills.homeManagerModules.default
           sops-nix.homeManagerModules.sops
-          nixvim.homeModules.nixvim
           ./home-manager/home.nix
         ];
       };

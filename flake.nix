@@ -129,6 +129,7 @@
         modules = [
           inputs.agent-skills.homeManagerModules.default
           inputs.noctalia.homeModules.default
+          {programs.noctalia.enable = true;}
           sops-nix.homeManagerModules.sops
           ./home-manager/home.nix
         ];

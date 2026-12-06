@@ -12,8 +12,6 @@ lib.mkIf pkgs.stdenv.isLinux {
     themeFile = "Dracula";
   };
 
-  programs.noctalia.enable = true;
-
   home.packages = with pkgs; [
     brightnessctl
     playerctl

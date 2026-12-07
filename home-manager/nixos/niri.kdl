@@ -61,7 +61,7 @@ window-rule {
 }
 window-rule {
     match app-id=r#"^herdr-app$"#
-    open-fullscreen true
+    open-maximized true
 }
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }

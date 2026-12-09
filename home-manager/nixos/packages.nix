@@ -64,6 +64,7 @@ in
       protontricks
       sidequest
       prismlauncher
+      heroic
 
       # Music
       mixxx

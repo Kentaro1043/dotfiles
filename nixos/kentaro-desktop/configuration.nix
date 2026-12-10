@@ -237,6 +237,7 @@ in {
       "networkmanager"
       "wheel"
       "docker"
+      "clab_admins"
       "dialout"
       "wireshark"
     ];
@@ -244,6 +245,15 @@ in {
     packages = with pkgs; [
       #  thunderbird
     ];
+  };
+  users.groups.clab_admins = {};
+
+  security.wrappers.containerlab = {
+    setuid = true;
+    owner = "root";
+    group = "clab_admins";
+    permissions = "u+rx,g+rx,o-rwx";
+    source = "${pkgs.containerlab}/bin/containerlab";
   };
 
   # Apps

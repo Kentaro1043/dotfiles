@@ -208,6 +208,7 @@ in {
       noto-fonts-monochrome-emoji
       nerd-fonts.jetbrains-mono
       ipafont
+      liberation_ttf
     ];
     fontDir.enable = true;
     fontconfig = {
